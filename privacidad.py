@@ -57,7 +57,7 @@ def proteger_clientes(clientes: pd.DataFrame, resumen: pd.DataFrame) -> pd.DataF
         "Cliente": d["cliente_id"].map(seudonimo),
         "Nombre": d["nombre"].map(enmascarar_nombre),
         "Teléfono": d["telefono"].map(enmascarar_telefono),
-        "Correo": d["correo"].map(enmascarar_correo),
+        "Correo": d["correo"],
         "Colonia": d["colonia"],
     })
     for c in resumen.columns:
