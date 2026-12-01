@@ -196,3 +196,18 @@ def fig_perfil_segmentos(perfil, meta):
     a2.grid(axis="y", visible=False); a2.set_xlim(0, 118)
     fig.tight_layout()
     return fig
+
+
+def fig_colonias(t):
+    """% de entregas fuera de meta por colonia (agregado; sin datos individuales)."""
+    t = t.sort_values("pct_tarde")
+    fig, ax = plt.subplots(figsize=(6.4, 3.4))
+    cols = [ROJO if v == t["pct_tarde"].max() else GRIS_CLARO for v in t["pct_tarde"]]
+    ax.barh(t.index, t["pct_tarde"], color=cols)
+    for y, (v, n) in enumerate(zip(t["pct_tarde"], t["pedidos"])):
+        ax.text(v + 1, y, f"{v:.0f} %  ({n} pedidos)", va="center", fontsize=8.5)
+    ax.set_xlim(0, max(t["pct_tarde"].max() * 1.45, 10)); ax.grid(axis="y", visible=False)
+    ax.set_xlabel("% de entregas fuera de meta")
+    ax.set_title(f"{t['pct_tarde'].idxmax()} es la colonia con más entregas tardías")
+    fig.tight_layout()
+    return fig

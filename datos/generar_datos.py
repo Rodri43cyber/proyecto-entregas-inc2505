@@ -72,6 +72,36 @@ df.loc[rng.choice(df.index, int(.07 * N), replace=False), "distancia_km"] = np.n
 df.loc[rng.choice(df.index, int(.04 * N), replace=False), "monto_pedido_mxn"] = np.nan
 
 salida = Path(__file__).parent / "entregas_pizzeria.csv"
+# --- Clientes (SIMULADOS, con un generador aparte: no altera lo anterior) ----
+# Nombres y contactos inventados. En el dashboard se muestran siempre enmascarados
+# (ver privacidad.py); aquí viven completos solo para poder demostrar la protección.
+rc = np.random.default_rng(25052)
+NOMBRES = ["María", "José", "Ana", "Luis", "Carmen", "Jorge", "Lucía", "Miguel", "Sofía",
+           "Carlos", "Valeria", "Diego", "Paola", "Andrés", "Fernanda", "Ricardo", "Daniela",
+           "Héctor", "Gabriela", "Iván", "Rosa", "Pablo", "Elena", "Raúl", "Mónica"]
+APELLIDOS = ["García", "Hernández", "López", "Martínez", "González", "Pérez", "Rodríguez",
+             "Sánchez", "Ramírez", "Flores", "Gómez", "Cruz", "Morales", "Reyes", "Ortiz",
+             "Vargas", "Castillo", "Mendoza", "Rojas", "Ávila"]
+COLONIAS = ["Centro", "Emiliano Zapata", "Gabriel Tepepa", "Otilio Montaño", "Los Arcos",
+            "Año de Juárez", "Siete de Mayo", "Francisco Villa"]
+CALLES = ["Reforma", "Hidalgo", "Morelos", "Juárez", "Allende", "Galeana", "5 de Mayo"]
+N_CLI = 140
+ids = [f"CL{i:03d}" for i in range(1, N_CLI + 1)]
+nom = [f"{rc.choice(NOMBRES)} {rc.choice(APELLIDOS)} {rc.choice(APELLIDOS)}" for _ in ids]
+clientes = pd.DataFrame({
+    "cliente_id": ids,
+    "nombre": nom,
+    "telefono": ["735" + "".join(map(str, rc.integers(0, 10, 7))) for _ in ids],
+    "correo": [f"{n.split()[0].lower().replace('é','e').replace('í','i').replace('á','a')}"
+               f"{n.split()[1][:3].lower()}{rc.integers(10, 99)}@correo.example" for n in nom],
+    "calle": [f"{rc.choice(CALLES)} #{rc.integers(1, 400)}" for _ in ids],
+    "colonia": rc.choice(COLONIAS, size=N_CLI),
+})
+peso = rc.pareto(3.5, N_CLI) + 1            # unos pocos clientes piden mucho
+df.insert(1, "cliente_id", rc.choice(ids, size=N, p=peso / peso.sum()))
+
 df.to_csv(salida, index=False)
+clientes.to_csv(Path(__file__).parent / "clientes.csv", index=False)
 print(f"{len(df)} registros -> {salida}")
+print(f"{len(clientes)} clientes simulados -> clientes.csv")
 print(df.isna().sum())

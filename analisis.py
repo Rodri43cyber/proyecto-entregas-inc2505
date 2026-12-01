@@ -12,6 +12,7 @@ from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 
 RUTA_DATOS = Path(__file__).parent / "datos" / "entregas_pizzeria.csv"
+RUTA_CLIENTES = Path(__file__).parent / "datos" / "clientes.csv"
 META_MIN = 40                      # meta del negocio: entregar en <= 40 min
 VARS_NUM = ["distancia_km", "monto_pedido_mxn", "tiempo_entrega_min"]
 VARS_KM = ["distancia_km", "monto_pedido_mxn", "tiempo_entrega_min"]
@@ -19,6 +20,25 @@ VARS_KM = ["distancia_km", "monto_pedido_mxn", "tiempo_entrega_min"]
 
 def cargar_datos(ruta=RUTA_DATOS):
     return pd.read_csv(ruta, parse_dates=["fecha"])
+
+
+def cargar_clientes(ruta=RUTA_CLIENTES):
+    """Datos de contacto completos (simulados). NO mostrar tal cual: usar privacidad.py."""
+    return pd.read_csv(ruta, dtype=str)
+
+
+def resumen_clientes(df_clean, meta=META_MIN):
+    """Métricas por cliente (sin datos personales; la llave es cliente_id)."""
+    d = df_clean.assign(tarde=df_clean["tiempo_entrega_min"] > meta)
+    g = d.groupby("cliente_id").agg(
+        Pedidos=("pedido_id", "count"),
+        Gasto_total_MXN=("monto_pedido_mxn", "sum"),
+        Tiempo_medio_min=("tiempo_entrega_min", "mean"),
+        Pct_fuera_de_meta=("tarde", "mean"),
+        Ultimo_pedido=("fecha", "max"),
+    ).reset_index()
+    g["Pct_fuera_de_meta"] *= 100
+    return g
 
 
 # ───────────────────────── U2: descriptiva y Tukey ─────────────────────────

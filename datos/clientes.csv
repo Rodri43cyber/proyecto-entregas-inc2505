@@ -1,0 +1,141 @@
+cliente_id,nombre,telefono,correo,calle,colonia
+CL001,Ana Reyes Hernández,7352309770,anarey12@correo.example,Galeana #99,Año de Juárez
+CL002,Lucía Rojas Vargas,7357959964,luciaroj27@correo.example,Allende #132,Centro
+CL003,Diego Hernández Gómez,7352285929,diegoher29@correo.example,Allende #337,Francisco Villa
+CL004,Sofía Flores Flores,7354808033,sofiaflo88@correo.example,Galeana #164,Centro
+CL005,Miguel Reyes López,7354328119,miguelrey38@correo.example,Hidalgo #32,Siete de Mayo
+CL006,Elena Vargas Reyes,7350798540,elenavar36@correo.example,Morelos #207,Siete de Mayo
+CL007,Mónica Pérez Martínez,7351970230,mónicapér18@correo.example,Hidalgo #281,Gabriel Tepepa
+CL008,José López Cruz,7352224854,joselóp29@correo.example,Morelos #25,Gabriel Tepepa
+CL009,Lucía Flores Flores,7352563579,luciaflo81@correo.example,Juárez #45,Francisco Villa
+CL010,Lucía Pérez Hernández,7355870181,luciapér78@correo.example,Juárez #320,Otilio Montaño
+CL011,Diego Vargas Reyes,7355201647,diegovar30@correo.example,5 de Mayo #395,Siete de Mayo
+CL012,Gabriela Martínez Rodríguez,7353586167,gabrielamar46@correo.example,Morelos #24,Emiliano Zapata
+CL013,Fernanda López Rojas,7352113437,fernandalóp32@correo.example,Allende #358,Gabriel Tepepa
+CL014,Andrés Gómez Pérez,7352672268,andresgóm18@correo.example,Reforma #21,Año de Juárez
+CL015,Ricardo Mendoza Martínez,7355450617,ricardomen13@correo.example,Morelos #259,Siete de Mayo
+CL016,Daniela Hernández Hernández,7352090391,danielaher18@correo.example,Allende #94,Emiliano Zapata
+CL017,José Vargas Mendoza,7357986583,josevar57@correo.example,Hidalgo #22,Siete de Mayo
+CL018,Jorge Martínez Rojas,7352568114,jorgemar80@correo.example,Reforma #201,Gabriel Tepepa
+CL019,Diego López Vargas,7356519151,diegolóp10@correo.example,Hidalgo #335,Centro
+CL020,Pablo Castillo Rojas,7356743620,pablocas45@correo.example,Galeana #175,Siete de Mayo
+CL021,Carlos González López,7358430174,carlosgon67@correo.example,Galeana #393,Emiliano Zapata
+CL022,Jorge Gómez Sánchez,7357238123,jorgegóm30@correo.example,5 de Mayo #72,Otilio Montaño
+CL023,Carmen Sánchez Hernández,7357848025,carmensán22@correo.example,Hidalgo #290,Francisco Villa
+CL024,Sofía Pérez Pérez,7359599068,sofiapér26@correo.example,Galeana #256,Francisco Villa
+CL025,José Ortiz Vargas,7359125738,joseort96@correo.example,Morelos #21,Francisco Villa
+CL026,Paola Ávila Reyes,7358993180,paolaávi28@correo.example,Morelos #17,Emiliano Zapata
+CL027,Carmen Ortiz Ortiz,7352311655,carmenort59@correo.example,5 de Mayo #367,Año de Juárez
+CL028,Pablo Pérez Mendoza,7357337634,pablopér24@correo.example,Galeana #79,Año de Juárez
+CL029,Andrés Castillo Gómez,7353789766,andrescas28@correo.example,Juárez #264,Los Arcos
+CL030,Paola Flores Hernández,7359878846,paolaflo16@correo.example,Galeana #83,Gabriel Tepepa
+CL031,Carlos Rodríguez Morales,7359242389,carlosrod55@correo.example,Morelos #217,Centro
+CL032,María Pérez Rodríguez,7352652024,mariapér33@correo.example,Juárez #108,Año de Juárez
+CL033,María Pérez Castillo,7354470191,mariapér95@correo.example,Hidalgo #278,Año de Juárez
+CL034,Ricardo Flores Martínez,7358049173,ricardoflo75@correo.example,Allende #340,Francisco Villa
+CL035,Daniela Flores López,7353650839,danielaflo74@correo.example,Allende #296,Año de Juárez
+CL036,Sofía Martínez García,7354833069,sofiamar85@correo.example,Morelos #141,Centro
+CL037,Daniela López García,7354187514,danielalóp76@correo.example,Galeana #374,Emiliano Zapata
+CL038,Diego Morales López,7359959639,diegomor98@correo.example,5 de Mayo #254,Año de Juárez
+CL039,Pablo García Ávila,7357629695,pablogar48@correo.example,Galeana #295,Emiliano Zapata
+CL040,Raúl Ávila Gómez,7355926783,raúlávi94@correo.example,Reforma #166,Siete de Mayo
+CL041,Jorge Ramírez Rodríguez,7358462586,jorgeram79@correo.example,Juárez #379,Los Arcos
+CL042,Daniela Sánchez Rojas,7354776732,danielasán35@correo.example,5 de Mayo #369,Año de Juárez
+CL043,Rosa Martínez Ortiz,7358141075,rosamar64@correo.example,Hidalgo #80,Francisco Villa
+CL044,Ricardo Rodríguez Castillo,7353895000,ricardorod54@correo.example,Allende #135,Gabriel Tepepa
+CL045,Paola Cruz Ramírez,7350456266,paolacru10@correo.example,5 de Mayo #153,Centro
+CL046,Diego Cruz López,7353857746,diegocru34@correo.example,Galeana #287,Los Arcos
+CL047,Carmen Mendoza Cruz,7354042796,carmenmen26@correo.example,Morelos #182,Los Arcos
+CL048,Ana Flores Vargas,7355029588,anaflo41@correo.example,Allende #269,Gabriel Tepepa
+CL049,Daniela Rojas Hernández,7359140301,danielaroj33@correo.example,Hidalgo #207,Año de Juárez
+CL050,Gabriela Gómez Castillo,7354718917,gabrielagóm46@correo.example,Reforma #229,Año de Juárez
+CL051,Raúl Ramírez Reyes,7354323236,raúlram13@correo.example,Galeana #345,Emiliano Zapata
+CL052,Lucía Pérez Gómez,7354844136,luciapér64@correo.example,Morelos #385,Otilio Montaño
+CL053,Ana Ávila Rojas,7350807788,anaávi41@correo.example,Reforma #318,Gabriel Tepepa
+CL054,Raúl Rodríguez Gómez,7354988889,raúlrod36@correo.example,Reforma #63,Centro
+CL055,Ana González Martínez,7355190856,anagon86@correo.example,5 de Mayo #188,Otilio Montaño
+CL056,Sofía García Vargas,7355283589,sofiagar93@correo.example,Galeana #214,Año de Juárez
+CL057,Fernanda Vargas Vargas,7353401056,fernandavar57@correo.example,Morelos #374,Gabriel Tepepa
+CL058,Elena Ortiz Cruz,7355874287,elenaort17@correo.example,Juárez #285,Otilio Montaño
+CL059,Diego López Ortiz,7353613440,diegolóp35@correo.example,Reforma #76,Francisco Villa
+CL060,Mónica García Ortiz,7355892024,mónicagar90@correo.example,Hidalgo #206,Siete de Mayo
+CL061,Iván González González,7355574381,ivangon63@correo.example,Morelos #57,Los Arcos
+CL062,José Rodríguez Morales,7359881641,joserod41@correo.example,Allende #154,Los Arcos
+CL063,Gabriela Morales Vargas,7351321301,gabrielamor90@correo.example,Reforma #155,Emiliano Zapata
+CL064,Carmen González Rojas,7353855193,carmengon34@correo.example,Galeana #205,Otilio Montaño
+CL065,María Ortiz Hernández,7359752401,mariaort55@correo.example,Allende #193,Los Arcos
+CL066,Pablo Ávila Pérez,7351191404,pabloávi38@correo.example,Galeana #332,Otilio Montaño
+CL067,Ricardo Flores González,7353425824,ricardoflo10@correo.example,Allende #65,Emiliano Zapata
+CL068,Pablo Vargas Flores,7355832009,pablovar50@correo.example,5 de Mayo #306,Año de Juárez
+CL069,Jorge González Reyes,7350596798,jorgegon26@correo.example,Morelos #55,Emiliano Zapata
+CL070,María Sánchez Hernández,7358156906,mariasán46@correo.example,Galeana #143,Año de Juárez
+CL071,Jorge López Pérez,7358125638,jorgelóp43@correo.example,Galeana #62,Gabriel Tepepa
+CL072,Carlos Ávila Rodríguez,7357610585,carlosávi53@correo.example,5 de Mayo #123,Gabriel Tepepa
+CL073,Elena González Sánchez,7350141771,elenagon24@correo.example,Reforma #390,Año de Juárez
+CL074,Mónica Sánchez Ramírez,7351086196,mónicasán59@correo.example,5 de Mayo #280,Otilio Montaño
+CL075,José Reyes Morales,7350586444,joserey42@correo.example,Morelos #178,Siete de Mayo
+CL076,Raúl Pérez Sánchez,7357495613,raúlpér83@correo.example,Juárez #80,Francisco Villa
+CL077,Iván Martínez Rojas,7350965211,ivanmar33@correo.example,Juárez #392,Año de Juárez
+CL078,Fernanda Flores Martínez,7350780682,fernandaflo74@correo.example,Hidalgo #298,Año de Juárez
+CL079,Valeria Flores Pérez,7359100219,valeriaflo30@correo.example,Galeana #26,Otilio Montaño
+CL080,Sofía Hernández Reyes,7359966384,sofiaher68@correo.example,Galeana #351,Gabriel Tepepa
+CL081,Pablo Rojas Flores,7355363532,pabloroj78@correo.example,Reforma #237,Año de Juárez
+CL082,Paola Morales Ávila,7357565601,paolamor53@correo.example,Galeana #303,Gabriel Tepepa
+CL083,Mónica Pérez Cruz,7356774129,mónicapér56@correo.example,Morelos #160,Francisco Villa
+CL084,Daniela García González,7350055482,danielagar36@correo.example,Hidalgo #172,Los Arcos
+CL085,Raúl Rodríguez Rojas,7355866802,raúlrod31@correo.example,5 de Mayo #143,Los Arcos
+CL086,Daniela Ortiz Hernández,7352354506,danielaort34@correo.example,Hidalgo #376,Los Arcos
+CL087,Carlos Reyes González,7355256469,carlosrey42@correo.example,Hidalgo #373,Siete de Mayo
+CL088,Elena Martínez Martínez,7358643171,elenamar32@correo.example,Morelos #87,Año de Juárez
+CL089,Paola López Rodríguez,7354389377,paolalóp31@correo.example,Juárez #178,Centro
+CL090,Valeria Rojas Ramírez,7357879823,valeriaroj19@correo.example,Allende #8,Gabriel Tepepa
+CL091,Ana Reyes Hernández,7352531217,anarey98@correo.example,Galeana #338,Francisco Villa
+CL092,Carmen Martínez Martínez,7351321757,carmenmar66@correo.example,Allende #315,Francisco Villa
+CL093,María Hernández Hernández,7359093352,mariaher71@correo.example,5 de Mayo #379,Otilio Montaño
+CL094,Elena Ávila Rodríguez,7356327412,elenaávi67@correo.example,Allende #186,Gabriel Tepepa
+CL095,Ricardo Mendoza López,7359142863,ricardomen62@correo.example,Allende #324,Centro
+CL096,Carlos García Castillo,7353429466,carlosgar52@correo.example,5 de Mayo #259,Siete de Mayo
+CL097,Sofía Cruz Hernández,7357119330,sofiacru69@correo.example,Juárez #149,Siete de Mayo
+CL098,Mónica López Pérez,7352622732,mónicalóp61@correo.example,Reforma #336,Siete de Mayo
+CL099,Mónica Sánchez González,7355393708,mónicasán39@correo.example,5 de Mayo #156,Siete de Mayo
+CL100,Elena Rodríguez Ramírez,7351492981,elenarod60@correo.example,Reforma #373,Emiliano Zapata
+CL101,Miguel Castillo Gómez,7353823328,miguelcas56@correo.example,Reforma #251,Francisco Villa
+CL102,Gabriela Morales Ávila,7358784412,gabrielamor94@correo.example,Morelos #174,Centro
+CL103,Ana González Martínez,7350813697,anagon95@correo.example,Morelos #126,Francisco Villa
+CL104,Valeria Ávila Pérez,7355937476,valeriaávi51@correo.example,Galeana #135,Centro
+CL105,Paola Ramírez Gómez,7352838490,paolaram78@correo.example,Galeana #43,Otilio Montaño
+CL106,Rosa Morales Vargas,7351153023,rosamor83@correo.example,Galeana #20,Año de Juárez
+CL107,Carmen Reyes Flores,7358084424,carmenrey79@correo.example,5 de Mayo #48,Los Arcos
+CL108,Rosa Vargas Sánchez,7353786711,rosavar52@correo.example,Hidalgo #152,Otilio Montaño
+CL109,Paola Ávila Gómez,7350456811,paolaávi54@correo.example,Galeana #77,Los Arcos
+CL110,Elena Castillo González,7355564167,elenacas43@correo.example,Morelos #268,Otilio Montaño
+CL111,Rosa Rojas Ávila,7350367429,rosaroj42@correo.example,5 de Mayo #36,Año de Juárez
+CL112,Gabriela Castillo Rojas,7356230726,gabrielacas14@correo.example,Morelos #365,Año de Juárez
+CL113,Iván Rodríguez Pérez,7353143060,ivanrod61@correo.example,Reforma #118,Emiliano Zapata
+CL114,Sofía Ávila Rojas,7359424100,sofiaávi11@correo.example,Hidalgo #360,Gabriel Tepepa
+CL115,Gabriela Ramírez López,7358714028,gabrielaram48@correo.example,Juárez #220,Centro
+CL116,Raúl Ávila García,7353916835,raúlávi43@correo.example,Hidalgo #99,Año de Juárez
+CL117,Elena Reyes Ortiz,7352355800,elenarey55@correo.example,5 de Mayo #44,Año de Juárez
+CL118,Andrés Gómez Morales,7355873429,andresgóm43@correo.example,Morelos #139,Francisco Villa
+CL119,Daniela García Ávila,7357502910,danielagar40@correo.example,Juárez #341,Los Arcos
+CL120,Lucía Hernández López,7350856986,luciaher53@correo.example,Allende #8,Siete de Mayo
+CL121,Andrés Ramírez Castillo,7356488915,andresram39@correo.example,Hidalgo #14,Centro
+CL122,Raúl Martínez Pérez,7353184051,raúlmar83@correo.example,Galeana #208,Año de Juárez
+CL123,José Ramírez Reyes,7358648574,joseram63@correo.example,Morelos #71,Los Arcos
+CL124,Lucía García Rojas,7355289114,luciagar55@correo.example,Morelos #71,Año de Juárez
+CL125,Ricardo Castillo Flores,7353123676,ricardocas55@correo.example,5 de Mayo #248,Año de Juárez
+CL126,Diego Hernández Martínez,7355144363,diegoher63@correo.example,Galeana #150,Emiliano Zapata
+CL127,Diego Martínez Ramírez,7358171665,diegomar31@correo.example,Galeana #140,Otilio Montaño
+CL128,Héctor Castillo López,7359504440,hectorcas12@correo.example,Juárez #12,Otilio Montaño
+CL129,Iván Ávila Mendoza,7351306298,ivanávi80@correo.example,Juárez #125,Emiliano Zapata
+CL130,Raúl López Ramírez,7359626863,raúllóp70@correo.example,Hidalgo #55,Gabriel Tepepa
+CL131,Valeria Reyes González,7359487783,valeriarey68@correo.example,Allende #378,Siete de Mayo
+CL132,Paola Ramírez Cruz,7351783657,paolaram48@correo.example,Allende #184,Francisco Villa
+CL133,Fernanda Ramírez Reyes,7354563715,fernandaram58@correo.example,Reforma #28,Gabriel Tepepa
+CL134,Héctor Hernández Ávila,7351036574,hectorher88@correo.example,Reforma #16,Francisco Villa
+CL135,Ana Ramírez Pérez,7354925869,anaram17@correo.example,Hidalgo #386,Francisco Villa
+CL136,Mónica González Ramírez,7354994447,mónicagon94@correo.example,5 de Mayo #255,Los Arcos
+CL137,Raúl Ávila Martínez,7357278313,raúlávi89@correo.example,Juárez #258,Año de Juárez
+CL138,Paola López Hernández,7355650737,paolalóp25@correo.example,Juárez #258,Gabriel Tepepa
+CL139,Héctor Sánchez Hernández,7354876052,hectorsán86@correo.example,Galeana #140,Centro
+CL140,María Hernández Castillo,7352784714,mariaher19@correo.example,Juárez #227,Siete de Mayo

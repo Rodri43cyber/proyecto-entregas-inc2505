@@ -10,6 +10,8 @@
 |---|---|
 | `app.py` | Dashboard Streamlit (lo que se publica y se expone) |
 | `analisis.py` | Todo el análisis: descriptiva, Tukey, limpieza, t de Student, regresión, K-means |
+| `privacidad.py` | Enmascara datos personales de clientes (nombre, teléfono, correo, domicilio → colonia, seudónimo con hash) y agrupa grupos con < 5 clientes |
+| `datos/clientes.csv` | Clientes **simulados** (datos de contacto completos; solo se muestran enmascarados) |
 | `graficas.py` | Figuras (estilo del material de storytelling: gris + un color de énfasis, títulos declarativos) |
 | `datos/generar_datos.py` | Genera el CSV con semilla 2505 (reproducible) |
 | `datos/entregas_pizzeria.csv` | Dataset (480 entregas, con nulos, errores de captura y atípicos diseñados) |
@@ -35,7 +37,13 @@ streamlit run app.py
 | 3 | Preparación y limpieza (15) | Pestaña «3 · Limpieza» | Mediana, capping, z-score y min-max; **tabla de justificación**; **antes vs. después** |
 | 4 | Inferencial (10) | Pestaña «4 · Inferencia» | t de Student + IC 95 %; regresión + Pearson; hipótesis propias; **supuestos (Levene, Shapiro, Welch, Spearman) y limitaciones** |
 | 5 | K-means (15) | Pestaña «5 · Segmentos» | k = 3 por silueta (0.475); **segmentos nombrados con lenguaje del negocio**; **una acción distinta por segmento** |
+| 1b | Privacidad de clientes | Pestaña «👥 Clientes» + `privacidad.py` | Datos visibles pero protegidos: enmascarado, solo colonia, seudónimo, agregación mínima k = 5, sin descarga |
 | 6 | Dashboard (40) | `app.py` completo | Filtros interactivos (turno, lluvia, periodo, meta, k); **storytelling**: títulos declarativos, KPIs con contexto, flujo resultado→comparación→interpretación→propuesta→decisión; **recomendación sustentada** |
+
+## 🔒 Privacidad de clientes
+* En el dashboard nunca aparece un dato personal completo: nombre `Ma**** G. L.`, teléfono `*** *** **42`, correo `m*****@dominio`, domicilio solo como colonia y cliente como seudónimo `C-7F3A1B`.
+* `privacidad.sin_datos_personales()` comprueba que ningún valor sensible salga tal cual en una tabla.
+* **Con datos reales:** no subas `clientes.csv` a un repositorio público (el enmascarado protege la pantalla, no el archivo). Guarda los contactos fuera del repo (Secrets de Streamlit o base de datos) y cambia la `SAL` de `privacidad.py`.
 
 ## ⚠️ Antes de entregar (importante)
 * **Nivel «Original» (puntos 1, 3):** pide situación y datos *propios*. Los datos de este proyecto son **simulados**

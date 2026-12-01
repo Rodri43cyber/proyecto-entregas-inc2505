@@ -8,6 +8,7 @@ import streamlit as st
 
 import analisis as A
 import graficas as G
+import privacidad as P
 
 st.set_page_config(page_title="Entregas a tiempo · Pizzería de barrio",
                    page_icon="🍕", layout="wide")
@@ -30,6 +31,14 @@ def preparar():
 
 
 raw_all, clean_all = preparar()
+
+
+@st.cache_data
+def cargar_clientes():
+    return A.cargar_clientes()
+
+
+clientes_all = cargar_clientes()   # datos de contacto: nunca se muestran sin enmascarar
 
 # ───────────────────────── Filtros interactivos ───────────────────────────
 st.sidebar.header("Filtros")
@@ -81,7 +90,8 @@ st.caption(f"Reparto a domicilio · {len(clean)} entregas analizadas · "
            "INC-2505 · Aristides Caballero Alfaro")
 
 tabs = st.tabs(["📌 Resumen ejecutivo", "1 · Situación y datos", "2 · Exploración",
-                "3 · Limpieza", "4 · Inferencia", "5 · Segmentos", "✅ Recomendación"])
+                "3 · Limpieza", "4 · Inferencia", "5 · Segmentos", "👥 Clientes",
+                "✅ Recomendación"])
 
 # ═════════════════════ RESUMEN EJECUTIVO ═════════════════════════════════
 with tabs[0]:
@@ -125,15 +135,16 @@ with tabs[1]:
     st.markdown(
         "**Fuente:** registro simulado de 480 entregas de 8 semanas (28-sep a 22-nov-2026), "
         "generado con semilla fija (`datos/generar_datos.py`) para que sea reproducible. "
-        "Replica el formato de un sistema de pedidos de una sucursal; no contiene personas reales.")
+        "Replica el formato de un sistema de pedidos de una sucursal; los clientes (nombre, teléfono, "
+        "correo, domicilio) son inventados y se muestran siempre protegidos (pestaña *Clientes*).")
     st.dataframe(pd.DataFrame({
-        "Variable": ["pedido_id", "fecha", "turno", "lluvia", "repartidor", "n_pizzas",
+        "Variable": ["pedido_id", "cliente_id", "fecha", "turno", "lluvia", "repartidor", "n_pizzas",
                      "distancia_km", "monto_pedido_mxn", "tiempo_entrega_min"],
-        "Tipo de dato": ["Identificador (texto)", "Fecha (temporal)", "Categórica nominal",
+        "Tipo de dato": ["Identificador (texto)", "Identificador (seudónimo)", "Fecha (temporal)", "Categórica nominal",
                          "Categórica binaria", "Categórica nominal (seudónimo)",
                          "Numérica discreta", "Numérica continua (razón)",
                          "Numérica continua (razón)", "Numérica continua (razón)"],
-        "Descripción": ["Folio del pedido", "Día del pedido", "Comida o Cena",
+        "Descripción": ["Folio del pedido", "Cliente que hizo el pedido (se muestra como seudónimo)", "Día del pedido", "Comida o Cena",
                         "¿Llovía durante la entrega?", "Código del repartidor (R1–R5)",
                         "Pizzas en el pedido", "Distancia tienda–domicilio (GPS)",
                         "Importe del pedido en pesos", "Minutos desde la salida hasta la entrega"],
@@ -144,10 +155,12 @@ with tabs[1]:
         "y domicilios de clientes, y evaluar de forma punitiva a repartidores concretos.")
     st.markdown(
         "**Protocolo de manejo ético:**\n"
-        "1. *Minimización:* no se guardan nombres, teléfonos ni direcciones; solo distancia en km.\n"
+        "1. *Minimización:* del domicilio solo se usa la colonia y la distancia en km; calle y número no se muestran.\n"
         "2. *Seudonimización:* los repartidores aparecen como R1–R5 y el tablero **no** los compara entre sí.\n"
         "3. *Granularidad reducida:* se registra el día y el turno, no la hora exacta ni la ubicación.\n"
-        "4. *Agregación:* los resultados se reportan por grupos de decenas de pedidos, nunca por cliente.\n"
+        "4. *Enmascaramiento y agregación:* nombre, teléfono y correo se muestran parcialmente ocultos; "
+        "las conclusiones se reportan por grupos (colonia, turno, segmento) y nunca con menos de "
+        f"{P.K_MINIMO} clientes.\n"
         "5. *Uso acotado:* los datos sirven para mejorar el servicio, no para sancionar personas.\n"
         "6. *Transparencia:* se declara que los datos son simulados; con datos reales se requeriría aviso de privacidad.")
     st.subheader("¿Por qué este dataset sirve para la pregunta?")
@@ -331,8 +344,73 @@ with tabs[5]:
         st.markdown(f"**{f['segmento']}** — {descr.get(f['segmento'], 'Segmento intermedio.')}  \n"
                     f"➡️ *{f['acción']}*")
 
-# ═════════════════════ RECOMENDACIÓN ═════════════════════════════════════
+# ═════════════════════ CLIENTES (datos protegidos) ═══════════════════════
 with tabs[6]:
+    st.header("Clientes: se ven los datos, no las personas")
+    st.info(
+        "🔒 **Privacidad:** el nombre, teléfono y correo se muestran **parcialmente ocultos**, "
+        "del domicilio solo aparece la **colonia** y cada cliente se identifica con un **seudónimo**. "
+        "Los resultados por grupo se omiten si el grupo tiene menos de "
+        f"{P.K_MINIMO} clientes.")
+    res_cli = A.resumen_clientes(clean, meta)
+    tabla_cli = P.proteger_clientes(clientes_all, res_cli)
+    n_cli = len(tabla_cli)
+    recurrentes = int((tabla_cli["Pedidos"] >= 2).sum())
+    k1, k2, k3 = st.columns(3)
+    k1.metric("Clientes distintos", n_cli)
+    k2.metric("Clientes recurrentes (2+ pedidos)", f"{100 * recurrentes / n_cli:.0f} %")
+    k3.metric("Pedidos por cliente (promedio)", f"{tabla_cli['Pedidos'].mean():.1f}")
+    st.divider()
+
+    st.subheader("¿En qué colonias se incumple más la meta?")
+    por_col = (clean.merge(clientes_all[["cliente_id", "colonia"]], on="cliente_id")
+               .groupby("colonia").agg(pedidos=("pedido_id", "count"),
+                                       clientes=("cliente_id", "nunique"),
+                                       pct_tarde=("tarde", "mean")))
+    por_col["pct_tarde"] *= 100
+    pequenas = por_col["clientes"] < P.K_MINIMO
+    if pequenas.any():      # agrupar lo que identificaría a muy pocas personas
+        otras = por_col[pequenas]
+        fila = pd.Series({"pedidos": otras["pedidos"].sum(), "clientes": otras["clientes"].sum(),
+                          "pct_tarde": (otras["pct_tarde"] * otras["pedidos"]).sum() / otras["pedidos"].sum()})
+        por_col = pd.concat([por_col[~pequenas], fila.to_frame("Otras colonias").T])
+    if len(por_col) >= 2:
+        mostrar(G.fig_colonias(por_col))
+    st.divider()
+
+    st.subheader("Directorio de clientes (datos protegidos)")
+    f1, f2 = st.columns([3, 1])
+    buscar = f1.text_input("Buscar por seudónimo o colonia", placeholder="Ej. C-7F3A1B o Centro")
+    top = f2.slider("Mostrar", 5, 50, 20, step=5)
+    vista = tabla_cli.sort_values(["Pedidos", "Gasto_total_MXN"], ascending=False)
+    if buscar:
+        m = (vista["Cliente"].str.contains(buscar, case=False, regex=False)
+             | vista["Colonia"].str.contains(buscar, case=False, regex=False))
+        vista = vista[m]
+    vista = vista.head(top).rename(columns={
+        "Gasto_total_MXN": "Gasto total (MXN)", "Tiempo_medio_min": "Tiempo medio (min)",
+        "Pct_fuera_de_meta": "% fuera de meta", "Ultimo_pedido": "Último pedido"})
+    st.dataframe(vista, hide_index=True, use_container_width=True, column_config={
+        "Gasto total (MXN)": st.column_config.NumberColumn(format="$%.0f"),
+        "Tiempo medio (min)": st.column_config.NumberColumn(format="%.1f"),
+        "% fuera de meta": st.column_config.NumberColumn(format="%.0f %%"),
+        "Último pedido": st.column_config.DateColumn(format="DD-MMM-YYYY"),
+    })
+    st.caption("Ordenado por número de pedidos. Sin botón para descargar ni revelar datos completos.")
+    with st.expander("¿Cómo se protege cada dato?"):
+        st.dataframe(pd.DataFrame({
+            "Dato": ["Nombre", "Teléfono", "Correo", "Domicilio", "Identificador"],
+            "Ejemplo inventado (original)": ["Laura Pérez Díaz", "735 123 4567",
+                                            "laura.perez@correo.example", "Hidalgo #120, Centro",
+                                            "CL042"],
+            "Lo que se muestra": [P.enmascarar_nombre("Laura Pérez Díaz"),
+                                  P.enmascarar_telefono("7351234567"),
+                                  P.enmascarar_correo("laura.perez@correo.example"),
+                                  "Colonia Centro", P.seudonimo("CL042")],
+        }), hide_index=True)
+
+# ═════════════════════ RECOMENDACIÓN ═════════════════════════════════════
+with tabs[7]:
     st.header("Recomendación para la gerencia")
     peor = perfil.sort_values("pct_tarde").iloc[-1]
     st.markdown(f"""
